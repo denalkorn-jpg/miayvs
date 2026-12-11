@@ -154,32 +154,18 @@
   .hero {
     background: #4e5d70; /* Оттенок как на скриншоте */
     color: #fff;
-    padding: 40px;
+    padding: 45px 40px; /* Немного увеличили отступ, так как убрали плашки */
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 160px;
   }
 
   .hero-title {
-    font-size: 34px;
+    font-size: 36px;
     font-weight: 500;
     line-height: 1.2;
-    max-width: 800px;
+    max-width: 900px;
     letter-spacing: 0.5px;
-  }
-
-  .hero-tags {
-    display: flex;
-    gap: 15px;
-    margin-top: 20px;
-  }
-
-  .hero-tag {
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    padding: 6px 16px;
-    font-size: 14px;
-    color: #fff;
   }
 
   /* --- MAIN CONTENT --- */
@@ -258,7 +244,7 @@
       padding: 30px 20px;
     }
     .hero-title {
-      font-size: 26px;
+      font-size: 28px;
     }
   }
 
@@ -270,10 +256,7 @@
       padding: 30px 20px;
     }
     .hero-title {
-      font-size: 22px;
-    }
-    .hero-tags {
-      flex-wrap: wrap;
+      font-size: 24px;
     }
   }
 </style>
@@ -283,14 +266,11 @@
   <!-- Шапка сайта -->
   <header>
     <a href="#" class="logo-area">
-      <!-- Точная SVG-копия логотипа со скрина -->
+      <!-- Логотип -->
       <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
         <g fill="none" stroke="#e31e24" stroke-width="7" stroke-linejoin="miter" stroke-linecap="square">
-          <!-- Внешний контур -->
           <polygon points="50,12 88,78 12,78" />
-          <!-- Внутренний треугольник -->
           <polygon points="50,38 28,72 72,72" />
-          <!-- Соединительные линии, создающие эффект ленты -->
           <line x1="50" y1="12" x2="50" y2="38" />
           <line x1="88" y1="78" x2="72" y2="72" />
           <line x1="12" y1="78" x2="28" y2="72" />
@@ -328,18 +308,14 @@
     </div>
   </header>
 
-  <!-- Баннер (без правой колонки, строго слева) -->
+  <!-- Баннер (только заголовок) -->
   <section class="hero">
     <div class="hero-title">
       Дорогая Евгения,<br>жду с нетерпением встречи
     </div>
-    <div class="hero-tags">
-      <span class="hero-tag">Новые задачи</span>
-      <span class="hero-tag">Высокая энергия</span>
-    </div>
   </section>
 
-  <!-- Основной контент (по центру) -->
+  <!-- Основной контент -->
   <main class="container">
     
     <div class="main-card">
