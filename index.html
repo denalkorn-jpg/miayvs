@@ -39,22 +39,34 @@
   .logo-area {
     display: flex;
     align-items: center;
-    gap: 15px;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 1.2;
-    color: #222;
-    text-transform: uppercase;
+    gap: 12px;
     border-right: 1px solid #e0e0e0;
     padding-right: 30px;
     height: 50px;
+    text-decoration: none;
+    color: #222;
   }
 
-  .logo-icon {
-    width: 30px;
-    height: 30px;
-    background: #e31e24; /* Красный акцент */
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  /* Векторный логотип (Треугольник Пенроуза) */
+  .logo-svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .logo-divider {
+    width: 2px;
+    height: 36px;
+    background-color: #222;
+    margin: 0 6px;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #000;
   }
 
   .socials {
@@ -72,7 +84,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #666;
+    color: #aaa;
     font-size: 14px;
     text-decoration: none;
     font-weight: 500;
@@ -104,6 +116,7 @@
   .contact-area small {
     font-size: 12px;
     color: #777;
+    margin-bottom: 2px;
   }
   .contact-area .phone {
     font-size: 20px;
@@ -139,69 +152,49 @@
 
   /* --- HERO BANNER --- */
   .hero {
-    background: #384354; /* Темно-синий/графитовый */
+    background: #4e5d70; /* Оттенок как на скриншоте */
     color: #fff;
-    padding: 30px 40px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .hero-left {
+    padding: 40px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    max-width: 600px;
+    justify-content: center;
+    min-height: 160px;
   }
 
   .hero-title {
-    font-size: 28px;
-    font-weight: 400;
-    line-height: 1.3;
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.2;
+    max-width: 800px;
+    letter-spacing: 0.5px;
   }
 
   .hero-tags {
     display: flex;
-    gap: 10px;
+    gap: 15px;
+    margin-top: 20px;
   }
 
   .hero-tag {
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.7);
     padding: 6px 16px;
     font-size: 14px;
     color: #fff;
   }
 
-  .hero-right {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-  }
-
-  .hero-subtitle {
-    font-size: 15px;
-    color: #d0d5dc;
-    text-align: right;
-    max-width: 200px;
-    line-height: 1.4;
-  }
-
   /* --- MAIN CONTENT --- */
   .container {
-    max-width: 1200px;
+    max-width: 900px;
     margin: 40px auto;
     padding: 0 20px;
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 30px;
   }
 
-  /* Основная карточка (Письмо) */
+  /* Основная карточка */
   .main-card {
     background: #fff;
-    padding: 40px;
+    padding: 60px 70px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    position: relative;
+    border: 1px solid #eaeaea;
   }
 
   .date {
@@ -223,14 +216,15 @@
 
   .letter-content .highlight {
     font-weight: 500;
-    font-size: 20px;
+    font-size: 22px;
     margin-bottom: 30px;
     color: #384354;
+    line-height: 1.4;
   }
 
   .signature {
-    margin-top: 40px;
-    padding-top: 20px;
+    margin-top: 50px;
+    padding-top: 25px;
     border-top: 1px solid #eee;
   }
 
@@ -239,137 +233,47 @@
     color: #888;
     text-transform: uppercase;
     letter-spacing: 1px;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
   }
 
   .signature .name {
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 700;
     color: #222;
   }
 
-  /* Боковые карточки (стилизация под новости со скрина) */
-  .side-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-  }
-
-  .side-card {
-    background: #fff;
-    padding: 30px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    min-height: 250px;
-  }
-
-  .side-card .date {
-    margin-bottom: 15px;
-  }
-
-  .side-card .title {
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.4;
-    color: #222;
-    margin-bottom: 30px;
-    z-index: 2;
-  }
-
-  /* Геометрический паттерн как на скрине */
-  .card-visual {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    width: 120px;
-    height: 100px;
-  }
-  
-  .gray-square {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 70px;
-    height: 70px;
-    background: #f0f2f5;
-    z-index: 1;
-  }
-
-  .red-square {
-    position: absolute;
-    top: 30px;
-    left: 30px;
-    width: 50px;
-    height: 50px;
-    background: #e31e24;
-    z-index: 2;
-  }
-
-  .read-more {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    color: #666;
-    margin-top: auto;
-    z-index: 3;
-  }
-
-  .read-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: 1px solid #e31e24;
-    color: #e31e24;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: bold;
-  }
-
   /* Адаптивность */
   @media (max-width: 1024px) {
-    .container {
-      grid-template-columns: 1fr;
-    }
     header {
       flex-wrap: wrap;
       height: auto;
       padding: 15px 20px;
       gap: 15px;
     }
-    .socials, .lang-switch, .logo-area {
+    .socials, .lang-switch, .logo-area, .contact-area {
       border-right: none;
       padding-right: 0;
     }
     .hero {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 20px;
+      padding: 30px 20px;
     }
-    .hero-right {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    .hero-subtitle {
-      text-align: left;
+    .hero-title {
+      font-size: 26px;
     }
   }
 
   @media (max-width: 600px) {
-    .contact-area, .header-icons {
+    .contact-area, .header-icons, .socials {
       display: none;
     }
     .main-card {
-      padding: 25px;
+      padding: 30px 20px;
     }
     .hero-title {
       font-size: 22px;
+    }
+    .hero-tags {
+      flex-wrap: wrap;
     }
   }
 </style>
@@ -378,10 +282,27 @@
 
   <!-- Шапка сайта -->
   <header>
-    <div class="logo-area">
-      <div class="logo-icon"></div>
-      <div>Официальный<br>вестник</div>
-    </div>
+    <a href="#" class="logo-area">
+      <!-- Точная SVG-копия логотипа со скрина -->
+      <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#e31e24" stroke-width="7" stroke-linejoin="miter" stroke-linecap="square">
+          <!-- Внешний контур -->
+          <polygon points="50,12 88,78 12,78" />
+          <!-- Внутренний треугольник -->
+          <polygon points="50,38 28,72 72,72" />
+          <!-- Соединительные линии, создающие эффект ленты -->
+          <line x1="50" y1="12" x2="50" y2="38" />
+          <line x1="88" y1="78" x2="72" y2="72" />
+          <line x1="12" y1="78" x2="28" y2="72" />
+        </g>
+      </svg>
+      <div class="logo-divider"></div>
+      <div class="logo-text">
+        <span>Московский</span>
+        <span>Институт</span>
+        <span>Психоанализа</span>
+      </div>
+    </a>
     
     <div class="socials">
       <a href="#" class="social-btn">VK</a>
@@ -395,11 +316,11 @@
     </div>
 
     <div class="contact-area">
-      <small>Единая линия для связи</small>
+      <small>Единая линия для поступающих</small>
       <div class="phone">8 (800) 555-80-04</div>
     </div>
 
-    <a href="#" class="btn-red">Связаться сейчас</a>
+    <a href="#" class="btn-red">Хочу здесь учиться</a>
 
     <div class="header-icons">
       <span>👁</span>
@@ -407,28 +328,20 @@
     </div>
   </header>
 
-  <!-- Баннер -->
+  <!-- Баннер (без правой колонки, строго слева) -->
   <section class="hero">
-    <div class="hero-left">
-      <h1 class="hero-title">Дорогая Евгения,<br>жду с нетерпением встречи</h1>
-      <div class="hero-tags">
-        <span class="hero-tag">Новые задачи</span>
-        <span class="hero-tag">Высокая энергия</span>
-      </div>
+    <div class="hero-title">
+      Дорогая Евгения,<br>жду с нетерпением встречи
     </div>
-    
-    <div class="hero-right">
-      <div class="hero-subtitle">
-        Готова к продуктивной работе и решению текущих вопросов
-      </div>
-      <a href="#" class="btn-red">Приступить к задачам</a>
+    <div class="hero-tags">
+      <span class="hero-tag">Новые задачи</span>
+      <span class="hero-tag">Высокая энергия</span>
     </div>
   </section>
 
-  <!-- Основной контент -->
+  <!-- Основной контент (по центру) -->
   <main class="container">
     
-    <!-- Центральная карточка (Текст письма) -->
     <div class="main-card">
       <span class="date">11.12.2026 • Внутренняя коммуникация</span>
       
@@ -444,37 +357,6 @@
         <div class="role">С уважением,</div>
         <div class="name">Корнеенко Мария</div>
       </div>
-    </div>
-
-    <!-- Боковые карточки (визуальный стиль со скрина) -->
-    <div class="side-cards">
-      
-      <a href="#" class="side-card">
-        <span class="date">11.12.2026</span>
-        <div class="title">Оперативная готовность к решению новых задач</div>
-        <div class="read-more">
-          <div class="read-icon">&gt;</div>
-          <span>Подробнее</span>
-        </div>
-        <div class="card-visual">
-          <div class="gray-square"></div>
-          <div class="red-square"></div>
-        </div>
-      </a>
-
-      <a href="#" class="side-card">
-        <span class="date">11.12.2026</span>
-        <div class="title">Предложение помощи в разгрузке текущих процессов</div>
-        <div class="read-more">
-          <div class="read-icon">&gt;</div>
-          <span>Подробнее</span>
-        </div>
-        <div class="card-visual">
-          <div class="gray-square"></div>
-          <div class="red-square"></div>
-        </div>
-      </a>
-
     </div>
 
   </main>
