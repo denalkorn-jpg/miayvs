@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Официальное обращение</title>
+<title>Предложение о помощи</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -152,9 +152,9 @@
 
   /* --- HERO BANNER --- */
   .hero {
-    background: #4e5d70; /* Оттенок как на скриншоте */
+    background: #4e5d70;
     color: #fff;
-    padding: 45px 40px; /* Немного увеличили отступ, так как убрали плашки */
+    padding: 45px 40px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -170,7 +170,7 @@
 
   /* --- MAIN CONTENT --- */
   .container {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 40px auto;
     padding: 0 20px;
   }
@@ -181,6 +181,7 @@
     padding: 60px 70px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     border: 1px solid #eaeaea;
+    margin-bottom: 50px;
   }
 
   .date {
@@ -188,6 +189,7 @@
     color: #888;
     margin-bottom: 25px;
     display: block;
+    text-transform: capitalize;
   }
 
   .letter-content {
@@ -228,6 +230,114 @@
     color: #222;
   }
 
+  /* --- NEWS SECTION --- */
+  .section-title {
+    font-size: 24px;
+    font-weight: 500;
+    color: #222;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e31e24;
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+  }
+
+  .news-card {
+    background: #fff;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid #eaeaea;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-height: 260px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  }
+
+  .news-card .news-date {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 15px;
+  }
+
+  .news-card .news-title {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #222;
+    margin-bottom: 25px;
+    z-index: 2;
+    padding-right: 60px;
+  }
+
+  .read-more {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #666;
+    margin-top: auto;
+    z-index: 2;
+  }
+
+  .read-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #e31e24;
+    color: #e31e24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  /* Геометрический декор */
+  .card-visual {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 90px;
+    height: 80px;
+  }
+  
+  .gray-square {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60px;
+    height: 60px;
+    background: #f0f2f5;
+    z-index: 1;
+  }
+
+  .red-square {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    width: 45px;
+    height: 45px;
+    background: #e31e24;
+    z-index: 2;
+    transition: transform 0.3s ease;
+  }
+
+  .news-card:hover .red-square {
+    transform: scale(1.1);
+  }
+
   /* Адаптивность */
   @media (max-width: 1024px) {
     header {
@@ -258,6 +368,9 @@
     .hero-title {
       font-size: 24px;
     }
+    .news-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 </head>
@@ -266,7 +379,6 @@
   <!-- Шапка сайта -->
   <header>
     <a href="#" class="logo-area">
-      <!-- Логотип -->
       <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
         <g fill="none" stroke="#e31e24" stroke-width="7" stroke-linejoin="miter" stroke-linecap="square">
           <polygon points="50,12 88,78 12,78" />
@@ -308,23 +420,25 @@
     </div>
   </header>
 
-  <!-- Баннер (только заголовок) -->
+  <!-- Баннер -->
   <section class="hero">
     <div class="hero-title">
-      Дорогая Евгения,<br>жду с нетерпением встречи
+      Предложение о помощи<br>в решении повседневных задач
     </div>
   </section>
 
   <!-- Основной контент -->
   <main class="container">
     
+    <!-- Основная карточка с письмом -->
     <div class="main-card">
-      <span class="date">11.12.2026 • Внутренняя коммуникация</span>
+      <!-- Дата подставляется автоматически через скрипт ниже -->
+      <span class="date"><span id="current-date"></span> • Внутренняя коммуникация</span>
       
       <div class="letter-content">
-        <p class="highlight">У меня много энергии и желания приступить к новым задачам.</p>
+        <p class="highlight">У меня много энергии и желания приступить к текущим рабочим процессам.</p>
         
-        <p>Если уже хоть чем-то могу вас разгрузить — буду искренне рада. Готова включиться в процесс и взять на себя часть текущих обязательств.</p>
+        <p>Готова взять на себя часть повседневной рутины и организационных вопросов. Если уже хоть чем-то могу вас разгрузить в решении ежедневных задач — буду искренне рада помочь.</p>
         
         <p>Желаю вам хороших и спокойных выходных!<br>Найдите минутку, чтобы улыбнуться. 😊</p>
       </div>
@@ -335,7 +449,71 @@
       </div>
     </div>
 
+    <!-- Блок с новостями института -->
+    <h2 class="section-title">Новости и события института</h2>
+    
+    <div class="news-grid">
+      
+      <!-- Новость 1 -->
+      <a href="#" class="news-card">
+        <span class="news-date">13.12.2026</span>
+        <div class="news-title">Эксперты МИП провели вебинар по профилактике профессионального выгорания</div>
+        <div class="read-more">
+          <div class="read-icon">&gt;</div>
+          <span>Читать</span>
+        </div>
+        <div class="card-visual">
+          <div class="gray-square"></div>
+          <div class="red-square"></div>
+        </div>
+      </a>
+
+      <!-- Новость 2 -->
+      <a href="#" class="news-card">
+        <span class="news-date">12.12.2026</span>
+        <div class="news-title">Опубликована новая программа повышения квалификации для практикующих психологов</div>
+        <div class="read-more">
+          <div class="read-icon">&gt;</div>
+          <span>Читать</span>
+        </div>
+        <div class="card-visual">
+          <div class="gray-square"></div>
+          <div class="red-square"></div>
+        </div>
+      </a>
+
+      <!-- Новость 3 -->
+      <a href="#" class="news-card">
+        <span class="news-date">10.12.2026</span>
+        <div class="news-title">Студенты и преподаватели института приняли участие в международной конференции</div>
+        <div class="read-more">
+          <div class="read-icon">&gt;</div>
+          <span>Читать</span>
+        </div>
+        <div class="card-visual">
+          <div class="gray-square"></div>
+          <div class="red-square"></div>
+        </div>
+      </a>
+
+    </div>
+
   </main>
+
+  <!-- Скрипт для автоматической подстановки сегодняшней даты -->
+  <script>
+    const dateElement = document.getElementById('current-date');
+    const today = new Date();
+    
+    // Форматируем дату в виде ДД.ММ.ГГГГ
+    const formattedDate = today.toLocaleDateString('ru-RU', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric'
+    });
+    
+    dateElement.textContent = formattedDate;
+  </script>
 
 </body>
 </html>
