@@ -7,9 +7,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --marshmallow-pink: #ffdde1;
-            --marshmallow-blue: #e2f0ff;
-            --marshmallow-cream: #fff9f5;
+            --pastel-pink: #ffc8dd;
+            --pastel-rose: #ffafcc;
+            --pastel-blue: #bde0fe;
+            --pastel-sky: #a2d2ff;
+            --pastel-purple: #cdb4db;
+            --pastel-lilac: #e0c3fc;
+            --pastel-cream: #fff0f5;
             --gold: #ffcc00;
             --red: #e63946;
         }
@@ -23,7 +27,13 @@
 
         body {
             font-family: 'Nunito', sans-serif;
-            background: linear-gradient(135deg, var(--marshmallow-pink) 0%, var(--marshmallow-cream) 50%, var(--marshmallow-blue) 100%);
+            background: linear-gradient(135deg, 
+                #ffc8dd 0%, 
+                #e0c3fc 35%, 
+                #bde0fe 70%, 
+                #a2d2ff 100%);
+            background-size: 300% 300%;
+            animation: gradientBG 14s ease infinite;
             min-height: 100vh;
             overflow: hidden;
             display: flex;
@@ -33,35 +43,81 @@
             cursor: pointer;
         }
 
-        /* Воздушные облака на фоне */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Боке-круги пастельных цветов */
+        .bokeh {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(12px);
+            opacity: 0.55;
+            z-index: 0;
+            animation: floatBokeh 10s infinite alternate ease-in-out;
+        }
+        .b1 { width: 180px; height: 180px; background: #ffafcc; top: 5%; left: 8%; }
+        .b2 { width: 220px; height: 220px; background: #cdb4db; bottom: 8%; left: 12%; animation-delay: -3s; }
+        .b3 { width: 160px; height: 160px; background: #a2d2ff; top: 15%; right: 10%; animation-delay: -6s; }
+        .b4 { width: 200px; height: 200px; background: #e0c3fc; bottom: 12%; right: 8%; animation-delay: -2s; }
+        .b5 { width: 130px; height: 130px; background: #bde0fe; top: 50%; left: 5%; animation-delay: -7s; }
+
+        @keyframes floatBokeh {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(20px, -25px) scale(1.12); }
+        }
+
+        /* Воздушные облака */
         .cloud {
             position: absolute;
-            background: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.78);
             border-radius: 100px;
-            filter: blur(8px);
+            filter: blur(6px);
             animation: floatClouds 12s infinite alternate ease-in-out;
-            z-index: 0;
+            z-index: 1;
         }
         .cloud::before, .cloud::after {
             content: '';
             position: absolute;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             border-radius: 50%;
         }
-        .cloud1 { width: 220px; height: 70px; top: 10%; left: -50px; }
+        .cloud1 { width: 220px; height: 70px; top: 8%; left: -40px; }
         .cloud1::before { width: 90px; height: 90px; top: -40px; left: 30px; }
         .cloud1::after { width: 70px; height: 70px; top: -25px; left: 100px; }
 
-        .cloud2 { width: 260px; height: 80px; bottom: 12%; right: -60px; animation-delay: -4s; }
+        .cloud2 { width: 260px; height: 80px; bottom: 10%; right: -50px; animation-delay: -4s; }
         .cloud2::before { width: 110px; height: 110px; top: -50px; left: 40px; }
         .cloud2::after { width: 80px; height: 80px; top: -30px; left: 130px; }
 
-        .cloud3 { width: 180px; height: 60px; top: 45%; right: 10%; opacity: 0.6; animation-delay: -8s; }
-        .cloud3::before { width: 80px; height: 80px; top: -35px; left: 25px; }
+        .cloud3 { width: 190px; height: 65px; top: 40%; right: 8%; opacity: 0.8; animation-delay: -8s; }
+        .cloud3::before { width: 85px; height: 85px; top: -40px; left: 25px; }
+        .cloud3::after { width: 65px; height: 65px; top: -25px; left: 90px; }
+
+        .cloud4 { width: 170px; height: 55px; bottom: 25%; left: 6%; opacity: 0.75; animation-delay: -5s; }
+        .cloud4::before { width: 75px; height: 75px; top: -35px; left: 20px; }
 
         @keyframes floatClouds {
             0% { transform: translateY(0px) scale(1); }
             100% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        /* Декоративные парящие картинки-эмодзи на фоне */
+        .bg-icon {
+            position: absolute;
+            font-size: 2.2rem;
+            opacity: 0.75;
+            z-index: 2;
+            filter: drop-shadow(0 4px 8px rgba(180, 140, 220, 0.35));
+            animation: floatIcon 8s infinite ease-in-out alternate;
+            pointer-events: none;
+        }
+
+        @keyframes floatIcon {
+            0% { transform: translateY(0) rotate(-6deg) scale(1); }
+            100% { transform: translateY(-22px) rotate(8deg) scale(1.08); }
         }
 
         /* Основной контейнер */
@@ -76,22 +132,22 @@
 
         h1 {
             font-family: 'Comfortaa', cursive;
-            color: #6d4c7d;
-            font-size: 1.9rem;
-            text-shadow: 0 4px 10px rgba(255, 255, 255, 0.9);
-            margin-bottom: 15px;
+            color: #6a4c93;
+            font-size: 2rem;
+            text-shadow: 0 3px 0 #fff, 0 6px 16px rgba(186, 140, 255, 0.45);
+            margin-bottom: 12px;
             animation: bounceTitle 3s infinite ease-in-out;
         }
 
         .subtitle {
-            color: #8a6f95;
-            font-weight: 600;
-            margin-bottom: 20px;
-            background: rgba(255,255,255,0.7);
+            color: #7b5ea7;
+            font-weight: 700;
+            margin-bottom: 18px;
+            background: rgba(255, 255, 255, 0.8);
             display: inline-block;
-            padding: 6px 16px;
+            padding: 6px 18px;
             border-radius: 20px;
-            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+            box-shadow: 0 4px 15px rgba(189, 224, 254, 0.6);
         }
 
         /* Фоторамка в стиле зефирки */
@@ -104,8 +160,9 @@
             background: #fff;
             padding: 12px;
             box-shadow: 
-                0 15px 35px rgba(230, 180, 200, 0.45),
-                inset 0 0 0 3px #ffeef2;
+                0 15px 35px rgba(155, 120, 210, 0.35),
+                0 0 0 6px rgba(255, 255, 255, 0.55),
+                inset 0 0 0 3px #e8d5ff;
             transition: transform 0.3s ease;
         }
 
@@ -136,7 +193,6 @@
             transform: scale(1.08);
         }
 
-        /* Активное состояние после открытия */
         .opened #imgClosed {
             opacity: 0;
         }
@@ -149,12 +205,12 @@
         .hint {
             margin-top: 18px;
             font-weight: 800;
-            color: var(--red);
-            background: #fff;
-            padding: 10px 24px;
+            color: #fff;
+            background: linear-gradient(45deg, #ff8fab, #b388ff);
+            padding: 10px 26px;
             border-radius: 30px;
             display: inline-block;
-            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.25);
+            box-shadow: 0 8px 20px rgba(179, 136, 255, 0.45);
             animation: pulse 1.5s infinite;
             transition: opacity 0.3s;
         }
@@ -166,12 +222,14 @@
 
         .congrats-text {
             margin-top: 15px;
-            font-size: 1.15rem;
-            color: #5c4b63;
-            background: rgba(255, 255, 255, 0.85);
-            padding: 14px 20px;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #5a437a;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 14px 22px;
             border-radius: 25px;
-            box-shadow: 0 8px 25px rgba(255, 220, 230, 0.6);
+            box-shadow: 0 8px 25px rgba(162, 210, 255, 0.6);
+            border: 2px solid #fff;
             opacity: 0;
             transform: translateY(15px);
             transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -209,16 +267,38 @@
 
         .baby-emoji {
             font-size: 2rem;
-            filter: drop-shadow(0 4px 8px rgba(255, 182, 193, 0.6));
+            filter: drop-shadow(0 4px 8px rgba(189, 180, 255, 0.7));
         }
     </style>
 </head>
 <body>
 
-    <!-- Фоновые облака -->
+    <!-- Пастельные боке-круги -->
+    <div class="bokeh b1"></div>
+    <div class="bokeh b2"></div>
+    <div class="bokeh b3"></div>
+    <div class="bokeh b4"></div>
+    <div class="bokeh b5"></div>
+
+    <!-- Облака -->
     <div class="cloud cloud1"></div>
     <div class="cloud cloud2"></div>
     <div class="cloud cloud3"></div>
+    <div class="cloud cloud4"></div>
+
+    <!-- Декоративные картинки на фоне (пастельные оттенки) -->
+    <div class="bg-icon" style="top: 6%; left: 18%; animation-delay: 0s;">🎀</div>
+    <div class="bg-icon" style="top: 12%; right: 20%; animation-delay: -2s;">❄️</div>
+    <div class="bg-icon" style="top: 28%; left: 8%; animation-delay: -4s;">🫧</div>
+    <div class="bg-icon" style="top: 26%; right: 7%; animation-delay: -1s;">🎁</div>
+    <div class="bg-icon" style="bottom: 28%; left: 5%; animation-delay: -3s;">💜</div>
+    <div class="bg-icon" style="bottom: 16%; left: 22%; animation-delay: -5s;">⭐</div>
+    <div class="bg-icon" style="bottom: 26%; right: 6%; animation-delay: -2.5s;">🩵</div>
+    <div class="bg-icon" style="bottom: 8%; right: 24%; animation-delay: -6s;">✨</div>
+    <div class="bg-icon" style="top: 52%; left: 14%; animation-delay: -1.5s;">🌸</div>
+    <div class="bg-icon" style="top: 58%; right: 15%; animation-delay: -4.5s;">🧸</div>
+    <div class="bg-icon" style="top: 3%; left: 48%; animation-delay: -3.5s;">🌟</div>
+    <div class="bg-icon" style="bottom: 4%; left: 48%; animation-delay: -2s;">💖</div>
 
     <div class="card-wrapper">
         <h1>С Новым Годом! ✨</h1>
@@ -235,7 +315,7 @@
 
         <div class="hint" id="hint">Нажми, чтобы открыть! 👆</div>
         <div class="congrats-text">
-            Пусть Новый Год принесет море сладкой ваты, облачного счастья и маленьких чудес! 👶🎆
+            Пусть этот год будет наполнен уютом, теплом близких и волшебными моментами! Счастья, любви и исполнения самых заветных желаний! 🎄💜✨
         </div>
     </div>
 
@@ -243,7 +323,6 @@
         const photoBox = document.getElementById('photoBox');
         let isOpened = false;
 
-        // Эмодзи младенцев для вылета
         const babyEmojis = ['👶', '👶🏻', '👶🏼', '👶🏽', '🍼', '🎀', '👶'];
 
         function createFireworkAndBabies() {
@@ -251,10 +330,9 @@
             const centerX = rect.left + rect.width / 2;
             const centerY = rect.top + rect.height / 2;
 
-            // 1. Запуск салюта (разноцветные искры)
-            const colors = ['#ff6b8b', '#ffd166', '#7ae582', '#72ddf7', '#c77dff', '#ff9f1c', '#ffffff'];
+            const colors = ['#ff8fab', '#cdb4db', '#a2d2ff', '#ffc8dd', '#bde0fe', '#e0c3fc', '#ffffff'];
             
-            for (let i = 0; i < 70; i++) {
+            for (let i = 0; i < 75; i++) {
                 const spark = document.createElement('div');
                 spark.classList.add('particle', 'firework-spark');
                 const color = colors[Math.floor(Math.random() * colors.length)];
@@ -265,7 +343,7 @@
                 document.body.appendChild(spark);
 
                 const angle = Math.random() * Math.PI * 2;
-                const distance = 80 + Math.random() * 320;
+                const distance = 80 + Math.random() * 330;
                 const x = Math.cos(angle) * distance;
                 const y = Math.sin(angle) * distance;
 
@@ -279,14 +357,12 @@
                 }).onfinish = () => spark.remove();
             }
 
-            // 2. Вылет эмодзи младенцев из коробки (партиями)
-            for (let i = 0; i < 24; i++) {
+            for (let i = 0; i < 26; i++) {
                 setTimeout(() => {
                     const baby = document.createElement('div');
                     baby.classList.add('particle', 'baby-emoji');
                     baby.textContent = babyEmojis[Math.floor(Math.random() * babyEmojis.length)];
                     
-                    // Старт из области коробки (нижняя правая часть фото)
                     const startX = rect.left + rect.width * 0.65;
                     const startY = rect.top + rect.height * 0.6;
                     
@@ -294,9 +370,8 @@
                     baby.style.top = `${startY}px`;
                     document.body.appendChild(baby);
 
-                    // Полет вверх и в стороны, как воздушные шарики
-                    const targetX = startX + (Math.random() - 0.5) * 280;
-                    const targetY = startY - 150 - Math.random() * 300;
+                    const targetX = startX + (Math.random() - 0.5) * 290;
+                    const targetY = startY - 150 - Math.random() * 310;
                     const rotate = (Math.random() - 0.5) * 90;
 
                     baby.animate([
@@ -314,7 +389,6 @@
 
         function openGift() {
             if (isOpened) {
-                // Повторный клик тоже запускает салют
                 createFireworkAndBabies();
                 return;
             }
@@ -322,7 +396,6 @@
             photoBox.classList.add('opened');
             document.body.classList.add('opened');
 
-            // Запускаем салют и младенцев
             createFireworkAndBabies();
             setTimeout(createFireworkAndBabies, 450);
         }
