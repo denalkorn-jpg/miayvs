@@ -1,566 +1,333 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Дорогая Евгения</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-<style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым Годом! 🎄👶</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --marshmallow-pink: #ffdde1;
+            --marshmallow-blue: #e2f0ff;
+            --marshmallow-cream: #fff9f5;
+            --gold: #ffcc00;
+            --red: #e63946;
+        }
 
-  body {
-    font-family: 'Roboto', sans-serif;
-    background-color: #f4f5f7;
-    color: #333;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
 
-  /* --- HEADER --- */
-  header {
-    background: #fff;
-    border-bottom: 1px solid #e0e0e0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 40px;
-    height: 80px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, var(--marshmallow-pink) 0%, var(--marshmallow-cream) 50%, var(--marshmallow-blue) 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+        }
 
-  .logo-area {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-right: 1px solid #e0e0e0;
-    padding-right: 30px;
-    height: 50px;
-    text-decoration: none;
-    color: #222;
-  }
+        /* Воздушные облака на фоне */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 100px;
+            filter: blur(8px);
+            animation: floatClouds 12s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+        }
+        .cloud1 { width: 220px; height: 70px; top: 10%; left: -50px; }
+        .cloud1::before { width: 90px; height: 90px; top: -40px; left: 30px; }
+        .cloud1::after { width: 70px; height: 70px; top: -25px; left: 100px; }
 
-  .logo-svg {
-    width: 44px;
-    height: 44px;
-  }
+        .cloud2 { width: 260px; height: 80px; bottom: 12%; right: -60px; animation-delay: -4s; }
+        .cloud2::before { width: 110px; height: 110px; top: -50px; left: 40px; }
+        .cloud2::after { width: 80px; height: 80px; top: -30px; left: 130px; }
 
-  .logo-divider {
-    width: 2px;
-    height: 36px;
-    background-color: #222;
-    margin: 0 6px;
-  }
+        .cloud3 { width: 180px; height: 60px; top: 45%; right: 10%; opacity: 0.6; animation-delay: -8s; }
+        .cloud3::before { width: 80px; height: 80px; top: -35px; left: 25px; }
 
-  .logo-text {
-    display: flex;
-    flex-direction: column;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.2;
-    color: #000;
-  }
+        @keyframes floatClouds {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-20px) scale(1.05); }
+        }
 
-  .socials {
-    display: flex;
-    gap: 10px;
-    border-right: 1px solid #e0e0e0;
-    padding-right: 30px;
-  }
+        /* Основной контейнер */
+        .card-wrapper {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            max-width: 500px;
+            width: 100%;
+        }
 
-  .social-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: #f0f0f0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #aaa;
-    font-size: 14px;
-    text-decoration: none;
-    font-weight: 500;
-    cursor: pointer;
-  }
+        h1 {
+            font-family: 'Comfortaa', cursive;
+            color: #6d4c7d;
+            font-size: 1.9rem;
+            text-shadow: 0 4px 10px rgba(255, 255, 255, 0.9);
+            margin-bottom: 15px;
+            animation: bounceTitle 3s infinite ease-in-out;
+        }
 
-  .lang-switch {
-    display: flex;
-    gap: 8px;
-    font-size: 14px;
-    color: #666;
-    border-right: 1px solid #e0e0e0;
-    padding-right: 30px;
-  }
-  .lang-switch span.active {
-    color: #333;
-    font-weight: 500;
-  }
-  .lang-switch .dot {
-    color: #e31e24;
-  }
+        .subtitle {
+            color: #8a6f95;
+            font-weight: 600;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.7);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+        }
 
-  .contact-area {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    border-right: 1px solid #e0e0e0;
-    padding-right: 30px;
-  }
-  .contact-area small {
-    font-size: 12px;
-    color: #777;
-    margin-bottom: 2px;
-  }
-  .contact-area .phone {
-    font-size: 20px;
-    font-weight: 700;
-    color: #222;
-    letter-spacing: 0.5px;
-  }
+        /* Фоторамка в стиле зефирки */
+        .photo-box {
+            position: relative;
+            width: 320px;
+            height: 420px;
+            margin: 0 auto;
+            border-radius: 35px;
+            background: #fff;
+            padding: 12px;
+            box-shadow: 
+                0 15px 35px rgba(230, 180, 200, 0.45),
+                inset 0 0 0 3px #ffeef2;
+            transition: transform 0.3s ease;
+        }
 
-  .btn-red {
-    background: #e31e24;
-    color: #fff;
-    text-decoration: none;
-    padding: 12px 24px;
-    font-size: 14px;
-    font-weight: 500;
-    border-radius: 2px;
-    transition: background 0.2s;
-    border: none;
-    cursor: pointer;
-    display: inline-block;
-  }
-  .btn-red:hover {
-    background: #c4191e;
-  }
+        .photo-box:active {
+            transform: scale(0.97);
+        }
 
-  .header-icons {
-    display: flex;
-    gap: 20px;
-    font-size: 20px;
-    color: #444;
-    padding-left: 30px;
-  }
+        .photo-container {
+            width: 100%;
+            height: 100%;
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+        }
 
-  /* --- HERO BANNER --- */
-  .hero {
-    background: #4e5d70;
-    color: #fff;
-    padding: 45px 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
 
-  .hero-title {
-    font-size: 36px;
-    font-weight: 500;
-    line-height: 1.2;
-    max-width: 900px;
-    letter-spacing: 0.5px;
-  }
+        #imgOpened {
+            opacity: 0;
+            transform: scale(1.08);
+        }
 
-  /* --- MAIN CONTENT --- */
-  .container {
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 0 20px;
-  }
+        /* Активное состояние после открытия */
+        .opened #imgClosed {
+            opacity: 0;
+        }
+        .opened #imgOpened {
+            opacity: 1;
+            transform: scale(1);
+        }
 
-  .main-card {
-    background: #fff;
-    padding: 60px 70px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    border: 1px solid #eaeaea;
-    margin-bottom: 50px;
-  }
+        /* Подсказка "Нажми" */
+        .hint {
+            margin-top: 18px;
+            font-weight: 800;
+            color: var(--red);
+            background: #fff;
+            padding: 10px 24px;
+            border-radius: 30px;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.25);
+            animation: pulse 1.5s infinite;
+            transition: opacity 0.3s;
+        }
 
-  .date {
-    font-size: 13px;
-    color: #888;
-    margin-bottom: 25px;
-    display: block;
-  }
+        .opened .hint {
+            opacity: 0;
+            pointer-events: none;
+        }
 
-  .letter-content {
-    font-size: 16px;
-    color: #222;
-    line-height: 1.8;
-  }
+        .congrats-text {
+            margin-top: 15px;
+            font-size: 1.15rem;
+            color: #5c4b63;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 14px 20px;
+            border-radius: 25px;
+            box-shadow: 0 8px 25px rgba(255, 220, 230, 0.6);
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
 
-  .letter-content p {
-    margin-bottom: 20px;
-  }
+        .opened .congrats-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-  .letter-content .highlight {
-    font-weight: 500;
-    font-size: 22px;
-    margin-bottom: 30px;
-    color: #384354;
-    line-height: 1.4;
-  }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
 
-  .signature {
-    margin-top: 50px;
-    padding-top: 25px;
-    border-top: 1px solid #eee;
-  }
+        @keyframes bounceTitle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
 
-  .signature .role {
-    font-size: 13px;
-    color: #888;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-  }
+        /* Эффекты салюта и эмодзи младенцев */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            will-change: transform, opacity;
+        }
 
-  .signature .name {
-    font-size: 26px;
-    font-weight: 700;
-    color: #222;
-  }
+        .firework-spark {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 12px currentColor;
+        }
 
-  /* --- NEWS SECTION --- */
-  .section-title {
-    font-size: 24px;
-    font-weight: 500;
-    color: #222;
-    margin-bottom: 30px;
-    padding-bottom: 15px;
-    border-bottom: 2px solid #e31e24;
-  }
-
-  .news-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 25px;
-  }
-
-  .news-card {
-    background: #fff;
-    padding: 30px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    border: 1px solid #eaeaea;
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    min-height: 260px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    cursor: pointer;
-  }
-
-  .news-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-  }
-
-  .news-card .news-date {
-    font-size: 13px;
-    color: #888;
-    margin-bottom: 15px;
-  }
-
-  .news-card .news-title {
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.4;
-    color: #222;
-    margin-bottom: 25px;
-    z-index: 2;
-    padding-right: 60px;
-  }
-
-  .read-more {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    color: #666;
-    margin-top: auto;
-    z-index: 2;
-  }
-
-  .read-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: 1px solid #e31e24;
-    color: #e31e24;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: bold;
-  }
-
-  .card-visual {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    width: 90px;
-    height: 80px;
-  }
-  
-  .gray-square {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 60px;
-    height: 60px;
-    background: #f0f2f5;
-    z-index: 1;
-  }
-
-  .red-square {
-    position: absolute;
-    top: 20px;
-    left: 30px;
-    width: 45px;
-    height: 45px;
-    background: #e31e24;
-    z-index: 2;
-    transition: transform 0.3s ease;
-  }
-
-  .news-card:hover .red-square {
-    transform: scale(1.1);
-  }
-
-  /* --- EMOJI EXPLOSION EFFECT --- */
-  .emoji-particle {
-    position: fixed;
-    pointer-events: none;
-    font-size: 24px;
-    z-index: 9999;
-    animation: popOut 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-  }
-
-  @keyframes popOut {
-    0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
-    100% { transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(var(--rot)); opacity: 0; }
-  }
-
-  /* Адаптивность */
-  @media (max-width: 1024px) {
-    header {
-      flex-wrap: wrap;
-      height: auto;
-      padding: 15px 20px;
-      gap: 15px;
-    }
-    .socials, .lang-switch, .logo-area, .contact-area {
-      border-right: none;
-      padding-right: 0;
-    }
-    .hero {
-      padding: 30px 20px;
-    }
-    .hero-title {
-      font-size: 28px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .contact-area, .header-icons, .socials {
-      display: none;
-    }
-    .main-card {
-      padding: 30px 20px;
-    }
-    .hero-title {
-      font-size: 24px;
-    }
-    .news-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+        .baby-emoji {
+            font-size: 2rem;
+            filter: drop-shadow(0 4px 8px rgba(255, 182, 193, 0.6));
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Шапка сайта -->
-  <header>
-    <a href="#" class="logo-area">
-      <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <g fill="none" stroke="#e31e24" stroke-width="7" stroke-linejoin="miter" stroke-linecap="square">
-          <polygon points="50,12 88,78 12,78" />
-          <polygon points="50,38 28,72 72,72" />
-          <line x1="50" y1="12" x2="50" y2="38" />
-          <line x1="88" y1="78" x2="72" y2="72" />
-          <line x1="12" y1="78" x2="28" y2="72" />
-        </g>
-      </svg>
-      <div class="logo-divider"></div>
-      <div class="logo-text">
-        <span>Московский</span>
-        <span>Институт</span>
-        <span>Психоанализа</span>
-      </div>
-    </a>
-    
-    <div class="socials">
-      <a href="#" class="social-btn">VK</a>
-      <a href="#" class="social-btn">TG</a>
-    </div>
+    <!-- Фоновые облака -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
 
-    <div class="lang-switch">
-      <span class="active">Рус</span>
-      <span class="dot">•</span>
-      <span>Eng</span>
-    </div>
+    <div class="card-wrapper">
+        <h1>С Новым Годом! ✨</h1>
+        <div class="subtitle">Самое милое открытие подарка 🎁</div>
 
-    <div class="contact-area">
-      <small>Единая линия для поступающих</small>
-      <div class="phone">8 (800) 555-80-04</div>
-    </div>
-
-    <a href="#" class="btn-red">Хочу здесь учиться</a>
-
-    <div class="header-icons">
-      <span>👁</span>
-      <span>🔍</span>
-    </div>
-  </header>
-
-  <!-- Баннер с большим заголовком -->
-  <section class="hero">
-    <div class="hero-title">
-      Дорогая Евгения,<br>жду с нетерпением встречи
-    </div>
-  </section>
-
-  <!-- Основной контент -->
-  <main class="container">
-    
-    <!-- Основная карточка -->
-    <div class="main-card">
-      <span class="date">
-        <span id="current-date"></span> • Предложение о помощи в решении повседневных задач
-      </span>
-      
-      <div class="letter-content">
-        <p class="highlight">У меня много энергии и желания приступить к текущим рабочим процессам.</p>
-        
-        <p>Готова взять на себя часть повседневной рутины и организационных вопросов. Если уже хоть чем-то могу вас разгрузить в решении ежедневных задач — буду искренне рада помочь.</p>
-        
-        <p>Желаю вам успешной рабочей недели!<br>Найдите минутку, чтобы улыбнуться. 😊</p>
-      </div>
-
-      <div class="signature">
-        <div class="role">С уважением,</div>
-        <div class="name">Корнеенко Мария</div>
-      </div>
-    </div>
-
-    <!-- Блок с новостями -->
-    <h2 class="section-title">Новости и события института</h2>
-    
-    <div class="news-grid">
-      
-      <a href="#" class="news-card">
-        <span class="news-date">13.12.2026</span>
-        <div class="news-title">Эксперты МИП провели вебинар по профилактике профессионального выгорания</div>
-        <div class="read-more">
-          <div class="read-icon">&gt;</div>
-          <span>Читать</span>
+        <div class="photo-box" id="photoBox">
+            <div class="photo-container">
+                <!-- Первое фото: держит коробку с мишурой -->
+                <img id="imgClosed" src="photo1.jpg" alt="Открывает коробку">
+                <!-- Второе фото: открытая желтая коробка -->
+                <img id="imgOpened" src="photo2.jpg" alt="Открытая коробка">
+            </div>
         </div>
-        <div class="card-visual">
-          <div class="gray-square"></div>
-          <div class="red-square"></div>
-        </div>
-      </a>
 
-      <a href="#" class="news-card">
-        <span class="news-date">12.12.2026</span>
-        <div class="news-title">Опубликована новая программа повышения квалификации для практикующих психологов</div>
-        <div class="read-more">
-          <div class="read-icon">&gt;</div>
-          <span>Читать</span>
+        <div class="hint" id="hint">Нажми, чтобы открыть! 👆</div>
+        <div class="congrats-text">
+            Пусть Новый Год принесет море сладкой ваты, облачного счастья и маленьких чудес! 👶🎆
         </div>
-        <div class="card-visual">
-          <div class="gray-square"></div>
-          <div class="red-square"></div>
-        </div>
-      </a>
-
-      <a href="#" class="news-card">
-        <span class="news-date">10.12.2026</span>
-        <div class="news-title">Студенты и преподаватели института приняли участие в международной конференции</div>
-        <div class="read-more">
-          <div class="read-icon">&gt;</div>
-          <span>Читать</span>
-        </div>
-        <div class="card-visual">
-          <div class="gray-square"></div>
-          <div class="red-square"></div>
-        </div>
-      </a>
-
     </div>
 
-  </main>
+    <script>
+        const photoBox = document.getElementById('photoBox');
+        let isOpened = false;
 
-  <script>
-    // 1. Подстановка сегодняшней даты
-    const dateElement = document.getElementById('current-date');
-    const today = new Date();
-    const formattedDate = today.toLocaleDateString('ru-RU', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric'
-    });
-    dateElement.textContent = formattedDate;
+        // Эмодзи младенцев для вылета
+        const babyEmojis = ['👶', '👶🏻', '👶🏼', '👶🏽', '🍼', '🎀', '👶'];
 
-    // 2. Эффект выстреливающих смайликов при клике на кнопки/ссылки
-    document.addEventListener('click', function(e) {
-      // Проверяем, был ли клик по кнопке или ссылке (классы .btn-red, .news-card, .social-btn, или теги a, button)
-      const isClickable = e.target.closest('a, button, .btn-red, .news-card, .social-btn');
-      
-      if (!isClickable) return;
+        function createFireworkAndBabies() {
+            const rect = photoBox.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
 
-      const emojis = ['😊', '✨', '💪', '🌟', '👍', '😎', '🚀', '🎉', '💡', '🔥'];
-      const x = e.clientX;
-      const y = e.clientY;
+            // 1. Запуск салюта (разноцветные искры)
+            const colors = ['#ff6b8b', '#ffd166', '#7ae582', '#72ddf7', '#c77dff', '#ff9f1c', '#ffffff'];
+            
+            for (let i = 0; i < 70; i++) {
+                const spark = document.createElement('div');
+                spark.classList.add('particle', 'firework-spark');
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                spark.style.backgroundColor = color;
+                spark.style.color = color;
+                spark.style.left = `${centerX}px`;
+                spark.style.top = `${centerY}px`;
+                document.body.appendChild(spark);
 
-      // Создаем 12 частиц для каждого клика
-      for (let i = 0; i < 12; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'emoji-particle';
-        particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        particle.style.left = x + 'px';
-        particle.style.top = y + 'px';
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 80 + Math.random() * 320;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
 
-        // Случайный угол и расстояние разлета
-        const angle = Math.random() * Math.PI * 2;
-        const distance = 40 + Math.random() * 100; // от 40px до 140px
-        const dx = Math.cos(angle) * distance + 'px';
-        const dy = Math.sin(angle) * distance + 'px';
-        const rot = (Math.random() - 0.5) * 90 + 'deg';
+                spark.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${x}px, ${y}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 800 + Math.random() * 700,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)',
+                    fill: 'forwards'
+                }).onfinish = () => spark.remove();
+            }
 
-        particle.style.setProperty('--dx', dx);
-        particle.style.setProperty('--dy', dy);
-        particle.style.setProperty('--rot', rot);
+            // 2. Вылет эмодзи младенцев из коробки (партиями)
+            for (let i = 0; i < 24; i++) {
+                setTimeout(() => {
+                    const baby = document.createElement('div');
+                    baby.classList.add('particle', 'baby-emoji');
+                    baby.textContent = babyEmojis[Math.floor(Math.random() * babyEmojis.length)];
+                    
+                    // Старт из области коробки (нижняя правая часть фото)
+                    const startX = rect.left + rect.width * 0.65;
+                    const startY = rect.top + rect.height * 0.6;
+                    
+                    baby.style.left = `${startX}px`;
+                    baby.style.top = `${startY}px`;
+                    document.body.appendChild(baby);
 
-        // Добавляем в body
-        document.body.appendChild(particle);
+                    // Полет вверх и в стороны, как воздушные шарики
+                    const targetX = startX + (Math.random() - 0.5) * 280;
+                    const targetY = startY - 150 - Math.random() * 300;
+                    const rotate = (Math.random() - 0.5) * 90;
 
-        // Удаляем через секунду
-        setTimeout(() => {
-          particle.remove();
-        }, 1000);
-      }
-    });
-  </script>
+                    baby.animate([
+                        { transform: 'translate(-50%, -50%) scale(0.2) rotate(0deg)', opacity: 1 },
+                        { transform: `translate(calc(-50% + ${(targetX - startX) * 0.5}px), calc(-50% + ${(targetY - startY) * 0.6}px)) scale(1.3) rotate(${rotate * 0.5}deg)`, opacity: 1, offset: 0.6 },
+                        { transform: `translate(calc(-50% + ${targetX - startX}px), calc(-50% + ${targetY - startY}px)) scale(0.9) rotate(${rotate}deg)`, opacity: 0 }
+                    ], {
+                        duration: 1600 + Math.random() * 800,
+                        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                        fill: 'forwards'
+                    }).onfinish = () => baby.remove();
+                }, i * 45);
+            }
+        }
 
+        function openGift() {
+            if (isOpened) {
+                // Повторный клик тоже запускает салют
+                createFireworkAndBabies();
+                return;
+            }
+            isOpened = true;
+            photoBox.classList.add('opened');
+            document.body.classList.add('opened');
+
+            // Запускаем салют и младенцев
+            createFireworkAndBabies();
+            setTimeout(createFireworkAndBabies, 450);
+        }
+
+        photoBox.addEventListener('click', openGift);
+    </script>
 </body>
 </html>
